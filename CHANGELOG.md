@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2 - 2026-12-07
+
+- Qualify every palette reference as `Commons.Color.*` (with
+  `import qs.Commons as Commons`). Qt 6.12, shipped with Omarchy 4.5 / 4.6+,
+  adds its own `QtQuick.Color` type that shadows a bare `Color`, so the
+  unqualified references could resolve to the wrong object. No behaviour
+  change on older Omarchy.
+
 ## 1.1.1 - 2026-08-27
 
 - Fix the search field swallowing letters: the panel's key catcher claims
