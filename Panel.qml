@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -42,7 +43,7 @@ Panel {
   property int selectedIndex: 0
   property bool cursorActive: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.45)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -295,7 +296,7 @@ Panel {
     hasCursor: selected
     current: activeRow
     foreground: root.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
 
     onSelectedChanged: if (selected) scrollArea.ensureVisible(rowSurface)
 
@@ -470,7 +471,7 @@ Panel {
                   iconText: "󰅙"
                   tooltipText: "Remove layout"
                   foreground: root.foreground
-                  hoverColor: Color.urgent
+                  hoverColor: Commons.Color.urgent
                   fontFamily: root.fontFamily
                   anchors.right: parent.right
                   anchors.rightMargin: Style.spacing.lg
@@ -543,7 +544,7 @@ Panel {
                   iconText: "󰅙"
                   tooltipText: "Remove remap"
                   foreground: root.foreground
-                  hoverColor: Color.urgent
+                  hoverColor: Commons.Color.urgent
                   fontFamily: root.fontFamily
                   anchors.right: parent.right
                   anchors.rightMargin: Style.spacing.lg
@@ -576,8 +577,8 @@ Panel {
             visible: root.captureStage !== ""
             implicitHeight: captureColumn.implicitHeight + Style.spacing.huge * 2
             radius: Style.cornerRadius
-            color: Style.hoverFillFor(root.foreground, Color.accent)
-            borderSpec: Border.controlSpec("selected", root.foreground, Color.accent)
+            color: Style.hoverFillFor(root.foreground, Commons.Color.accent)
+            borderSpec: Border.controlSpec("selected", root.foreground, Commons.Color.accent)
 
             Column {
               id: captureColumn
@@ -601,7 +602,7 @@ Panel {
               Text {
                 visible: root.captureFrom !== null
                 text: root.captureFrom ? "Remapping " + root.captureFrom.label : ""
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
@@ -612,7 +613,7 @@ Panel {
               Text {
                 visible: root.captureError !== ""
                 text: root.captureError
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
                 width: parent.width
@@ -726,7 +727,7 @@ Panel {
                 Text {
                   id: availableAdd
                   text: "󰐕"
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.icon
                   anchors.right: parent.right
@@ -740,7 +741,7 @@ Panel {
           Text {
             visible: root.errorText !== ""
             text: root.errorText
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             width: parent.width
